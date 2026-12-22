@@ -1,5 +1,28 @@
 # Vibe Motion
 
+## 2.1 · 15 种风格的原提示词、工程和本机验证
+
+[下载包含示例的完整项目](https://github.com/Warriors999/vibe-motion/archive/refs/heads/main.zip) · [查看 OFF BEAT 成片](tests/final/video.mp4) · [查看制作源码](tests/final/film.js)
+
+解压后用浏览器打开 `studio/index.html`。15 支本地视频包含 3 支作者原片和 12 支本机低帧率试渲染。试片与原片的字体、帧率或后期效果有差异。
+
+<details>
+<summary>展开查看全部 15 种风格的关键帧</summary>
+
+![15 种风格的关键帧](tests/rendered.jpg)
+
+</details>
+
+打开[离线工作台](studio/index.html)选择风格，复制原提示词或查看对应源码。每支片注明来源。查看[测试记录](tests/TESTS.md)、[换题成片](tests/final/video.mp4)、[技能入口](vibe-motion/SKILL.md)。原作来自 [Vincentwei1021 / mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15)，保留 [MIT](vibe-motion/vendor/mg15/LICENSE) 和[素材许可说明](vibe-motion/vendor/mg15/README.zh-CN.md)。
+
+例如「用 $vibe-motion 的 MG11，把黑胶唱片变成音乐节片名，做一条 10 秒静音片头，交付分镜、视频和源码」。只想看原文时可在仓库根目录运行 python vibe-motion/scripts/direct.py MG11 --raw。
+
+## 2.0 · 六部原创声音与动态研究
+
+下载项目后用浏览器打开 [本地展厅](gallery/index.html)，切换成片、复制导演稿、查看源码。独立安装包目录为 [vibe-motion](vibe-motion/SKILL.md)。安装后可说「用 $vibe-motion 做一条玻璃折射片头」。渲染示例与依赖见技能说明。本页下方保留第一版手册与静频练习。
+
+![六种动态研究](gallery/contact.jpg)
+
 **代码动效提示词手册 · A prompt handbook for code-driven motion graphics**
 
 [中文手册](PROMPTS.md) · [English field guide](GUIDE.en.md) · [技术蓝图](vibe_motion.md) · [项目背景](BACKGROUND.zh.md) · [版本记录 / Changelog](CHANGELOG.md) · [Releases](https://github.com/Warriors999/vibe-motion/releases)
