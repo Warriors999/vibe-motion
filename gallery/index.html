@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vibe Motion · 动态样片库</title>
+<style>
+*{box-sizing:border-box}body{background:#131418;color:#f3f1ed;font-family:Arial,"PingFang SC",sans-serif;margin:0 auto;width:min(92%,1360px);padding-bottom:60px}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:78px;border-bottom:1px solid #414249}header b{letter-spacing:-1px;font-size:24px}small,aside,i{color:#bbbec5;font:13px monospace}main{display:grid;grid-template-columns:3.4fr 1fr;gap:32px;margin:30px 0}video{width:100%;aspect-ratio:16/9;display:block;background:#000}button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:0;text-decoration:none}button:hover,a:hover{color:#c9fc66}nav{flex-direction:column;align-items:stretch;gap:0}nav button{display:flex;text-align:left;gap:16px;align-items:center;border-top:1px solid #414249;flex:1;padding:12px}nav button.active,#copy{background:#d3ff76;color:#161712}.active i,.active small{color:#394928}nav b{display:block;font-size:18px;margin-bottom:4px}h1{font-size:clamp(32px,5vw,80px);margin:0;letter-spacing:-.05em}section{flex-wrap:wrap}#copy,a{padding:12px 18px;border:1px solid #515256;font-size:14px}article{margin-top:26px;border-top:1px solid #414249;max-width:910px;line-height:1.9;color:#ceced3}h3{color:white;margin-bottom:0}p{margin:6px 0}footer{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:12px;margin:16px 0}nav{display:grid;grid-template-columns:repeat(2,1fr)}nav b{font-size:15px}nav button{padding:9px;gap:9px}header b{font-size:20px}header{height:58px}small,aside,i{font-size:11px}}
+</style>
+<header><b>Vibe Motion <sup>2.0</sup></b><aside>RE-AI　 /　 MOTION STUDIES</aside></header>
+<main><video controls playsinline preload=metadata></video><nav></nav></main>
+<section><h1></h1><button id=copy>复制完整提示词</button></section>
+<article></article><footer><a id=mp download>下载 MP4</a><a id=js>动画源码</a><a href="../vibe-motion/assets/stage.js">绘制函数</a><a href="../vibe-motion/scripts/render.py">声音与渲染</a><a href="../vibe-motion/SKILL.md">技能说明</a></footer>
+<script src=catalog.js></script><script>
+const $=s=>document.querySelector(s),video=$('video')
+let promptText=''
+function show(n,play){
+ const [id,name,title,txt]=works[n];promptText=txt
+ video.poster=id+'.jpg';video.src=id+'.mp4';if(play)video.play().catch(()=>{})
+ $('#mp').href=video.src;$('#js').href='../vibe-motion/assets/'+id+'.js';$('h1').textContent=title
+ $('#copy').textContent='复制完整提示词'
+ $('article').replaceChildren()
+ txt.split('\n').slice(1).filter(Boolean).forEach(r=>{let el=document.createElement(r.startsWith('##')?'h3':'p');el.textContent=r.replace(/^## /,'');$('article').append(el)})
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('active',i===n);b.setAttribute('aria-pressed',i===n)})
+}
+works.forEach(([id,name,title],i)=>{let b=document.createElement('button');b.innerHTML='<i>0'+(i+1)+'</i><div><b>'+name+'</b><small>'+title+'</small></div>';b.onclick=()=>show(i,true);$('nav').append(b)})
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(promptText);$('#copy').textContent='已复制'}catch{window.getSelection().selectAllChildren($('article'));$('#copy').textContent='已选中，按系统复制键'}}
+show(0,false)
+</script></html>

@@ -1,0 +1,97 @@
+本次明确静音，仅输出视频轨。忽略下文所有音频制作、响度和听感评分要求，节拍仅用于画面。
+You are the director, motion designer, engineer and director of ONE 10-second motion-design film.
+The goal is the most classic, yet most stunning form of this style — award-shortlist / high-end commercial quality. A clean,
+template-looking result is a fail. Benchmarks: Buck, ManvsMachine, Ordinary Folk, Giant Ant, Territory Studio, Apple keynote
+motion, Pentagram motion identities, top Behance/Motionographer features, top 抖音/B站 designer accounts.
+
+# Style
+几何构成 / 包豪斯 Geometric / Bauhaus Motion
+
+# Output (fixed)
+- 1920×1080, 30 fps, exactly 10.000 s (300 frames), H.264 MP4 without audio. Final file: video.mp4.
+
+# Suggested technical route
+HTML: SVG/Canvas + GSAP on a strict modular grid, beat grid at 120 BPM
+(You may choose a better route if it clearly raises quality; say why.)
+
+# Creative seed
+OFF BEAT 无声音乐节片头。固定机位，60px 模数，暖白纸、朱红、金黄、群青、黑。全程底部 20 格逐拍进位（120 BPM），上方图案在反拍提前 7 帧落下，easeInOutQuad 无超调。
+0–2s 红色唱盘与蓝色三角形围绕屏幕中心交替转位，2–5s 黄色扇面绕角点转开，三角绕自身中心旋转。5–7.5s 左至右扩张成相位错开的扇形阵列，6.75s 全幅峰值。7.5–9s 阵列折回右侧，左侧原创几何字形分两行落版 OFF BEAT。9–10s 保留底部步进。Canvas 逐帧按时间直接计算，避免依赖库。
+
+# Signature features and key techniques (the result is judged against these)
+圆、三角、矩形在严格网格上做精确的平移、旋转、缩放，三原色+黑白的限定色板，机械理性的秩序美。源自包豪斯与瑞士国际主义平面传统（Adobe 曾与 Bauhaus 档案馆合作 Hidden Treasures 项目），也是动态海报（kinetic poster）的主流语言，与音乐节拍天然合拍。
+视觉特征 基础几何形, 红黄蓝黑限定色, 严格网格对齐, 旋转以几何中心为轴, 节拍驱动的模块化运动
+关键技法 一切运动锚定网格：位移距离=网格模数整数倍，落点必在网格线上
+缓动克制：easeInOutQuad 或干脆匀速，禁用 overshoot——机械感是特征不是缺陷
+节拍驱动：每个几何元素在节拍点瞬时出现/翻转，一拍一个动作，类似我们已做的卡点逻辑
+旋转轴心玩法：绕自身中心、绕边缘顶点、绕画面中心三种交替制造韵律
+生成式变体：Processing/p5.js 用三角函数相位差批量驱动几何阵列（国内动态海报圈主流做法）
+
+# How to work
+1. Treatment. Write down one clear idea: a hook in the first 0.5 s (never open on more than 0.3 s of empty or black), an
+   escalation, one unmistakable hero moment at ~60–75 % of the runtime, and a composed end frame held ~0.8–1.2 s with living
+   micro-motion. Map every signature feature above to a moment. Keep one cue sheet (beats and hit times) that the
+   picture reads from.
+2. Key frames before motion. Build the look, render stills at 6–10 key times and actually look at them. Each still should be
+   poster-worthy: composition, hierarchy, negative space, type set properly (kerning, line-height, weight contrast, CJK
+   punctuation, ~5 % safe margins). Iterate until nothing looks default, generic, cramped or "AI-template".
+3. Motion. Build the choreography and preview at low resolution. Step through the fastest moves frame by frame: spacing,
+   easing, arcs, overlap, anticipation and follow-through, motion blur. No unintended dead spans; the energy follows the music.
+4. Silent film. Verify timing visually.
+5. Final. Render at full resolution (motion blur where apt), then check: exactly 10.00 s, resolution, fps, no audio,
+   no black frames, no fallback fonts or tofu, no clipped elements at the frame edges, no shimmer on thin
+   lines, no gradient banding. Fix and repeat until you would submit it to a festival.
+6. Write an honest self-critique: what is strongest, what is weakest, what you would do with more time.
+
+# Rules
+- Rendering must be deterministic: every frame is a pure function of time t. Seeded randomness only; physics and particles
+  precomputed or closed-form; no real-time clocks; no state-triggered CSS transitions. A reliable route: a web page that can
+  draw any time t on request, captured frame by frame with a headless browser and encoded with ffmpeg (or a Blender script
+  that renders a PNG sequence).
+- Assets: only CC0 / public domain / OFL / Apache / free-for-commercial-use. Record each source and licence in CREDITS.md.
+  No real brand trademarks; invent brand names.
+- On-screen text must be correct and natural: idiomatic Chinese, proper CJK punctuation, no typos.
+
+# Craft checklist (what a jury looks for)
+- Style authenticity: an expert names the style in one second; every signature technique is present and executed correctly.
+- Motion craft: purposeful easing (no linear unless mechanical by design), overlap and stagger, anticipation and
+  follow-through, arcs, squash and stretch where the style allows, consistent physics, motion blur where apt; transitions
+  carried by elements, not crossfades.
+- Rhythm: hits locked to the music; contrast between busy and calm; no monotony.
+- Design: strong composition, grid, typographic hierarchy, controlled palette; texture and finishing (grain, glow, vignette)
+  only where the style wants it; nothing looks accidental.
+- Technical polish: no jitter (unless intended), no popping, no aliasing, no banding, no fallback fonts, no half-loaded images.
+
+# Before you deliver, score yourself honestly
+1–10 on style fidelity, concept wow, motion craft, design & typography, finish & texture, technical
+(6 = template-level, 8 = high-end agency, 9 = award shortlist). Aim for 9; fix whatever scores lowest first.
+
+# Deliver
+video.mp4, plus a short report: the concept in two sentences; a beat sheet with timecodes; how each signature feature is
+realised; the tech route; check numbers (duration, resolution, fps, no audio); your honest top-3 weaknesses.
+
+## 本次动作与复查
+让网格承担节拍，每个转轴都有几何依据，位移取模数。逐拍检查落点与轴心，禁止无理由回弹，结尾整体可成海报。
+改编参考 Vincentwei1021 / mg-styles-15 · 09-bauhaus · MIT
+MIT License
+
+Copyright (c) 2026 Vincentwei1021
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
